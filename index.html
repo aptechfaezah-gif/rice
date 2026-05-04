@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Rice Wholesale Pro</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="background-orbs">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <div id="globalLoader" class="global-loader d-none">
+      <div class="text-center">
+        <div class="spinner-border text-info mb-3" role="status"></div>
+        <p class="mb-0">Loading Rice Wholesale Pro...</p>
+      </div>
+    </div>
+
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card glass-card">
+        <div class="brand text-center mb-4">
+          <div class="logo-3d mb-2">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h1 class="h3 fw-bold mb-1">Rice Wholesale Pro</h1>
+          <p class="text-muted mb-0">Welcome to Rice Wholesale Management Pro</p>
+        </div>
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Login ID</label>
+            <input id="loginId" type="text" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input id="loginPassword" type="password" class="form-control" required />
+          </div>
+          <button class="btn btn-gradient w-100 py-2" type="submit">
+            <i class="fa-solid fa-right-to-bracket me-2"></i>Login
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <div id="appShell" class="d-none">
+      <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+        <div class="container-fluid">
+          <div class="navbar-mobile-top d-flex align-items-center w-100 d-lg-contents">
+            <a class="navbar-brand d-flex align-items-center gap-2 min-w-0" href="#">
+              <span class="logo-3d small flex-shrink-0"><i class="fa-solid fa-wheat-awn"></i></span>
+              <span class="text-truncate">Rice Wholesale Pro</span>
+            </a>
+            <button
+              class="navbar-toggler ms-auto d-lg-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#topNav"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link active nav-route" data-page="dashboard" href="#">Main</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="product" href="#">Product</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="warehouse" href="#">Warehouse</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="inventory" href="#">Inventory</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="sales" href="#">Sales & Returns</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="customers" href="#">Customers</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="vendors" href="#">Vendors</a></li>
+              <li class="nav-item"><a class="nav-link nav-route" data-page="reports" href="#">Reports</a></li>
+            </ul>
+            <button id="logoutBtn" class="btn btn-sm btn-outline-danger ms-lg-3">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <aside id="mobileSidebar" class="mobile-sidebar glass-card">
+        <button class="btn btn-sm btn-outline-light mb-3 w-100" id="closeSidebar">
+          Close Menu
+        </button>
+        <a class="sidebar-link nav-route" data-page="dashboard" href="#">Main</a>
+        <a class="sidebar-link nav-route" data-page="product" href="#">Product</a>
+        <a class="sidebar-link nav-route" data-page="warehouse" href="#">Warehouse</a>
+        <a class="sidebar-link nav-route" data-page="inventory" href="#">Inventory</a>
+        <a class="sidebar-link nav-route" data-page="sales" href="#">Sales & Returns</a>
+        <a class="sidebar-link nav-route" data-page="customers" href="#">Customers</a>
+        <a class="sidebar-link nav-route" data-page="vendors" href="#">Vendors</a>
+        <a class="sidebar-link nav-route" data-page="reports" href="#">Reports</a>
+        <button id="logoutBtnMobile" class="btn btn-sm btn-outline-danger w-100 mt-3">
+          <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+        </button>
+      </aside>
+
+      <main class="container-fluid app-main">
+        <section id="dashboard" class="app-page active page-enter">
+          <div class="page-head">
+            <h2>Dashboard Overview</h2>
+            <p>Track wholesale performance in real time.</p>
+          </div>
+          <div class="row g-4 mb-4">
+            <div class="col-md-6 col-xl-3">
+              <article class="metric-card glass-card">
+                <h6>Total Stock</h6>
+                <h3 class="counter" data-target="0" id="totalStockCounter">0</h3>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-3">
+              <article class="metric-card glass-card">
+                <h6>Total Sales (PKR)</h6>
+                <h3 class="counter" data-target="0" id="totalSalesCounter">0</h3>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-3">
+              <article class="metric-card glass-card">
+                <h6>Profit (PKR)</h6>
+                <h3 class="counter" data-target="0" id="profitCounter">0</h3>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-3">
+              <article class="metric-card glass-card">
+                <h6>Pending Orders</h6>
+                <h3 class="counter" data-target="0" id="pendingCounter">0</h3>
+              </article>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="glass-card p-3 chart-card"><canvas id="salesChart"></canvas></div>
+            </div>
+            <div class="col-lg-4">
+              <div class="glass-card p-3 chart-card"><canvas id="stockChart"></canvas></div>
+            </div>
+          </div>
+          <div class="glass-card p-3 mt-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+              <h5 class="mb-0 dash-section-title">Update Market Rates</h5>
+              <small class="text-muted">PKR per 50kg bag (demo). Click to apply.</small>
+            </div>
+            <form id="marketRatesForm" class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label">Basmati Sell</label>
+                <input id="rateBasmatiSell" type="number" class="form-control" min="1" value="7063" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Basmati Cost</label>
+                <input id="rateBasmatiCost" type="number" class="form-control" min="1" value="5507" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">IRRI Sell</label>
+                <input id="rateIrriSell" type="number" class="form-control" min="1" value="4125" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">IRRI Cost</label>
+                <input id="rateIrriCost" type="number" class="form-control" min="1" value="3218" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Sella Sell</label>
+                <input id="rateSellaSell" type="number" class="form-control" min="1" value="4813" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Sella Cost</label>
+                <input id="rateSellaCost" type="number" class="form-control" min="1" value="3755" />
+              </div>
+              <div class="col-md-12 d-flex gap-2 flex-wrap align-items-center">
+                <button id="applyRatesBtn" class="btn btn-gradient" type="button">
+                  Update Rates
+                </button>
+                <small class="text-muted">
+                  Cost is set as ~78% of Sell for profit realism. You can edit values anytime.
+                </small>
+              </div>
+            </form>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-12">
+              <div class="glass-card p-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                  <h5 class="mb-2 mb-md-0 dash-section-title">Sales by Rice Type - Detailed Breakdown</h5>
+                  <small class="text-muted">Sale, Return, Net, and Quantity by Type</small>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Rice Type</th>
+                        <th>Sale Qty</th>
+                        <th>Return Qty</th>
+                        <th>Gross Sales</th>
+                        <th>Returns</th>
+                        <th>Net Sales</th>
+                      </tr>
+                    </thead>
+                    <tbody id="salesByTypeBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Quick Business Highlights</h5>
+                <div id="businessHighlights" class="row g-3"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Recent Activity Feed</h5>
+                <div id="activityFeed" class="feed-list"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card p-3 mt-4">
+            <h5 class="mb-2 dash-section-title">Pakistan Rice Market Insights</h5>
+            <p class="mb-2">
+              Rice Wholesale Pro gives a complete operational view of rice trading in Pakistan, from Basmati premium segments
+              to IRRI and Sella bulk movement. The platform helps you monitor stock levels, sales velocity, warehouse capacity,
+              and profitability using practical day-to-day controls designed for wholesale businesses.
+            </p>
+            <p class="mb-2">
+              With centralized visibility, you can quickly identify low stock risk, manage return impact, and keep procurement
+              aligned with demand trends. This improves order fulfillment, reduces stockout pressure, and supports better
+              negotiation with both buyers and vendors.
+            </p>
+            <p class="mb-0">
+              The dashboard combines finance and operations so you can make decisions faster: what to restock, where to allocate
+              inventory, which rice type is performing better, and how gross profit shifts based on cost and selling price.
+            </p>
+          </div>
+          <div class="glass-card p-3 mt-4">
+            <h5 class="mb-3 dash-section-title">Rice Quality, Processing, and Supply Detail</h5>
+            <div class="row g-4 align-items-stretch">
+              <div class="col-lg-4">
+                <div class="h-100">
+                  <img
+                    class="img-fluid rounded-3 w-100 mb-2 dashboard-rice-img"
+                    src="assets/rice1.png"
+                    alt="Premium rice grains close-up"
+                    loading="lazy"
+                  />
+                  <h6 class="mb-1 dash-rice-point-title">Grain Quality</h6>
+                  <p class="mb-0 small text-muted">
+                    Long-grain consistency, moisture balance, and polishing quality directly influence wholesale demand and pricing.
+                  </p>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="h-100">
+                  <img
+                    class="img-fluid rounded-3 w-100 mb-2 dashboard-rice-img"
+                    src="assets/rice2.png"
+                    alt="Rice sacks in storage warehouse"
+                    loading="lazy"
+                  />
+                  <h6 class="mb-1 dash-rice-point-title">Storage & Handling</h6>
+                  <p class="mb-0 small text-muted">
+                    Controlled stacking, humidity-safe storage, and clean movement logs protect stock quality and reduce loss.
+                  </p>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="h-100">
+                  <img
+                    class="img-fluid rounded-3 w-100 mb-2 dashboard-rice-img"
+                    src="assets/rice3.png"
+                    alt="Wholesale rice market operations"
+                    loading="lazy"
+                  />
+                  <h6 class="mb-1 dash-rice-point-title">Wholesale Distribution</h6>
+                  <p class="mb-0 small text-muted">
+                    Regional order scheduling and consistent dispatch planning help maintain delivery speed and buyer trust.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="product" class="app-page">
+          <div class="page-head">
+            <h2>Products</h2>
+            <p>Add, update, and manage rice products.</p>
+          </div>
+          <form id="productForm" class="glass-card p-3 mb-4 row g-3">
+            <input type="hidden" id="productId" />
+            <div class="col-md-3"><input id="productName" class="form-control" placeholder="Name" required /></div>
+            <div class="col-md-3">
+              <select id="productType" class="form-select" required>
+                <option value="">Select Type</option>
+                <option value="Basmati">Basmati</option>
+                <option value="IRRI">IRRI</option>
+                <option value="Sella">Sella</option>
+              </select>
+            </div>
+            <div class="col-md-2"><input id="productPrice" type="number" min="1" class="form-control" placeholder="Sell Price" required /></div>
+            <div class="col-md-2"><input id="productCost" type="number" min="1" class="form-control" placeholder="Cost Price" required /></div>
+            <div class="col-md-1"><input id="productQty" type="number" min="1" class="form-control" placeholder="Qty" required /></div>
+            <div class="col-md-1 d-grid"><button class="btn btn-gradient" type="submit">Save</button></div>
+          </form>
+          <div class="glass-card p-3">
+            <div class="row g-2 mb-3">
+              <div class="col-md-8">
+                <input id="productSearch" class="form-control" placeholder="Search product by name/type" />
+              </div>
+              <div class="col-md-4">
+                <select id="productFilterType" class="form-select">
+                  <option value="">All Types</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr><th>Name</th><th>Type</th><th>Sell Price</th><th>Cost</th><th>Qty</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-4">
+              <div class="glass-card p-3 h-100">
+                <h6 class="product-insight-heading">Product Category Mix</h6>
+                <div id="productCategoryMix" class="feed-list"></div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="glass-card p-3 h-100">
+                <h6 class="product-insight-heading">Pricing Intelligence</h6>
+                <div id="pricingInsights" class="row g-3"></div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="glass-card p-3 h-100">
+                <h6 class="product-insight-heading">Restock Recommendations</h6>
+                <div id="restockRecommendations" class="feed-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Wholesale Operations Checklist</h5>
+                <ul class="mb-0 ps-3">
+                  <li class="mb-2">
+                    <strong>SKU discipline:</strong> keep product names consistent (variety + processing + bag size) so search/filter stays accurate.
+                  </li>
+                  <li class="mb-2">
+                    <strong>Margin guardrails:</strong> review sell vs cost weekly; sudden procurement spikes should reflect in sell price early.
+                  </li>
+                  <li class="mb-2">
+                    <strong>Stock buffers:</strong> maintain minimum safety stock by fast-moving types (Basmati premium vs IRRI bulk).
+                  </li>
+                  <li class="mb-0">
+                    <strong>Returns hygiene:</strong> record returns immediately so inventory + profit view stays trustworthy.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Quality, Packing &amp; Storage Notes</h5>
+                <div class="d-grid gap-3">
+                  <div>
+                    <h6 class="mb-1 dash-rice-point-title">Grain quality signals</h6>
+                    <p class="mb-0 small text-muted">
+                      Check aroma, broken ratio, chalky grains, and moisture feel. Higher broken percentage usually pushes pricing down in wholesale lanes.
+                    </p>
+                  </div>
+                  <div>
+                    <h6 class="mb-1 dash-rice-point-title">Packing &amp; labeling</h6>
+                    <p class="mb-0 small text-muted">
+                      Standardize bag weights (e.g., 50kg) and lot codes. Clear labeling reduces dispatch errors and customer disputes.
+                    </p>
+                  </div>
+                  <div>
+                    <h6 class="mb-1 dash-rice-point-title">Storage hygiene</h6>
+                    <p class="mb-0 small text-muted">
+                      Keep stacks off damp floors, monitor humidity, and rotate FIFO. Good storage protects polish quality and reduces rejections.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="warehouse" class="app-page">
+          <div class="page-head">
+            <h2>Warehouse</h2>
+            <p>Manage storage locations and distribution.</p>
+          </div>
+          <form id="warehouseForm" class="glass-card p-3 mb-4 row g-3">
+            <div class="col-md-4"><input id="whLocation" class="form-control" placeholder="Location" required /></div>
+            <div class="col-md-4"><input id="whCapacity" type="number" class="form-control" placeholder="Capacity (bags)" required /></div>
+            <div class="col-md-4 d-grid"><button class="btn btn-gradient">Add Location</button></div>
+          </form>
+          <div id="warehouseList" class="row g-3"></div>
+          <div class="glass-card p-3 mt-4">
+            <h5 class="mb-3 dash-section-title">Warehouse Utilization Summary</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Allocated Stock</th>
+                    <th>Utilization</th>
+                  </tr>
+                </thead>
+                <tbody id="warehouseSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h6 class="product-insight-heading">Inbound Dispatch Plan</h6>
+                <div id="dispatchPlan" class="feed-list"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h6 class="product-insight-heading">Warehouse Compliance Status</h6>
+                <div id="warehouseCompliance" class="row g-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="inventory" class="app-page">
+          <div class="page-head">
+            <h2>Inventory Tracking</h2>
+            <p>Real-time stock, per-SKU reorder levels, adjustments, and value at cost.</p>
+          </div>
+
+          <div class="glass-card p-3 mb-3">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4 col-lg-3">
+                <label class="form-label mb-1">Total value at cost</label>
+                <div class="fs-5 fw-semibold" id="inventoryTotalValue">—</div>
+              </div>
+              <div class="col-md-8 col-lg-9">
+                <p class="mb-0 small text-muted">
+                  Low-stock uses each product’s <strong>Reorder at</strong> threshold (editable in the table). Record recounts and losses so movement logs stay audit-friendly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <form id="inventoryAdjustForm" class="glass-card p-3 mb-3 row g-3 align-items-end">
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label">Product</label>
+              <select id="inventoryAdjustProduct" class="form-select" required></select>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+              <label class="form-label">Direction</label>
+              <select id="inventoryAdjustDirection" class="form-select">
+                <option value="remove">Remove stock</option>
+                <option value="add">Add stock</option>
+              </select>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+              <label class="form-label">Bags</label>
+              <input id="inventoryAdjustQty" type="number" min="1" class="form-control" value="1" required />
+            </div>
+            <div class="col-lg-2 col-md-6">
+              <label class="form-label">Reason</label>
+              <select id="inventoryAdjustReason" class="form-select">
+                <option value="Recount">Recount</option>
+                <option value="Damage">Damage</option>
+                <option value="Theft">Theft / shortage</option>
+                <option value="Sample">Sample / gift</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-lg-2 col-md-6">
+              <label class="form-label">Note <span class="text-muted">(optional)</span></label>
+              <input id="inventoryAdjustNote" class="form-control" placeholder="Reference, lot, witness…" />
+            </div>
+            <div class="col-lg-1 col-md-12 d-grid">
+              <button class="btn btn-gradient" type="submit">Apply</button>
+            </div>
+          </form>
+
+          <div class="glass-card p-3 mb-3">
+            <div class="row g-3 align-items-end">
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <label class="form-label">Search</label>
+                <input id="inventorySearch" class="form-control" placeholder="Product or type…" />
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6">
+                <label class="form-label">Type</label>
+                <select id="inventoryTypeFilter" class="form-select">
+                  <option value="">All types</option>
+                  <option value="Basmati">Basmati</option>
+                  <option value="IRRI">IRRI</option>
+                  <option value="Sella">Sella</option>
+                </select>
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6 d-flex align-items-center">
+                <div class="form-check mt-3 mt-xl-4">
+                  <input id="inventoryLowOnly" class="form-check-input" type="checkbox" />
+                  <label class="form-check-label" for="inventoryLowOnly">Low stock only</label>
+                </div>
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6">
+                <label class="form-label">Sort</label>
+                <select id="inventorySort" class="form-select">
+                  <option value="name_asc">Name (A–Z)</option>
+                  <option value="name_desc">Name (Z–A)</option>
+                  <option value="qty_desc">Qty (high → low)</option>
+                  <option value="qty_asc">Qty (low → high)</option>
+                  <option value="value_desc">Value at cost (high → low)</option>
+                  <option value="idle_desc">Longest idle first</option>
+                </select>
+              </div>
+              <div class="col-xl-3 col-lg-12 d-grid">
+                <button id="exportInventoryCsv" type="button" class="btn btn-outline-info">Export snapshot CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-3 table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Type</th>
+                  <th class="text-end">Qty</th>
+                  <th class="text-end">Reorder at</th>
+                  <th class="text-end">Value (cost)</th>
+                  <th>Last movement</th>
+                  <th class="text-end">Days idle</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-rice-point-title">Inventory Movement Log</h5>
+                <div id="inventoryMovements" class="feed-list"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-rice-point-title">Stock Health Snapshot</h5>
+                <div id="stockHealthCards" class="row g-3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-12">
+              <div class="glass-card p-3">
+                <h6 class="mb-3 dash-rice-point-title">Inventory Risk & Forecast</h6>
+                <div id="inventoryForecastCards" class="row g-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sales" class="app-page">
+          <div class="page-head">
+            <h2>Sales & Returns</h2>
+            <p>Record invoices and returned stock quickly.</p>
+          </div>
+          <form id="salesForm" class="glass-card p-3 mb-4 row g-3">
+            <div class="col-md-4">
+              <select id="saleProduct" class="form-select" required></select>
+            </div>
+            <div class="col-md-2">
+              <input id="saleQty" type="number" min="1" class="form-control" placeholder="Qty" required />
+            </div>
+            <div class="col-md-2">
+              <select id="saleType" class="form-select">
+                <option value="sale">Sale</option>
+                <option value="return">Return</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <input id="salePrice" type="number" min="1" class="form-control" placeholder="Unit Price" required />
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-gradient">Record</button>
+            </div>
+          </form>
+          <div class="glass-card p-3">
+            <h5>Total Value (PKR): <span id="salesTotal">PKR 0</span></h5>
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Qty</th><th>Unit</th><th>Total</th><th>Invoice</th></tr></thead>
+                <tbody id="salesBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-4">
+              <div class="glass-card p-3 h-100">
+                <h6>Top Selling Product</h6>
+                <p id="topSellingProduct" class="mb-0 fw-semibold">-</p>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="glass-card p-3 h-100">
+                <h6>Return Rate</h6>
+                <p id="returnRate" class="mb-0 fw-semibold">-</p>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="glass-card p-3 h-100">
+                <h6>Average Order Value</h6>
+                <p id="avgOrderValue" class="mb-0 fw-semibold">-</p>
+              </div>
+            </div>
+          </div>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h6>Regional Sales Snapshot</h6>
+                <div id="regionalSalesSnapshot" class="feed-list"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h6>Customer Performance Signals</h6>
+                <div id="customerSignals" class="row g-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="customers" class="app-page">
+          <div class="page-head">
+            <h2>Customers</h2>
+            <p>Manage buyer profiles and receivables.</p>
+          </div>
+          <form id="customerForm" class="glass-card p-3 mb-4 row g-3">
+            <div class="col-lg-4 col-md-6">
+              <input id="customerName" class="form-control" placeholder="Customer Name" required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="customerBusiness" class="form-control" placeholder="Business / Shop (optional)" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="customerPhone" class="form-control" placeholder="Phone (03xx...)" required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="customerCity" class="form-control" placeholder="City" required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Segment</label>
+              <select id="customerSegment" class="form-select">
+                <option value="Retail">Retail</option>
+                <option value="Wholesale">Wholesale</option>
+                <option value="Exporter">Exporter</option>
+              </select>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Payment Terms</label>
+              <select id="customerPaymentTerms" class="form-select">
+                <option value="Cash">Cash</option>
+                <option value="Credit 7">Credit 7 days</option>
+                <option value="Credit 15">Credit 15 days</option>
+                <option value="Credit 30">Credit 30 days</option>
+              </select>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Credit Limit (PKR)</label>
+              <input id="customerCreditLimit" type="number" min="0" class="form-control" value="500000" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Outstanding (PKR) <span class="text-muted">(optional)</span></label>
+              <input id="customerOutstanding" type="number" min="0" class="form-control" placeholder="Leave empty for demo balance" />
+            </div>
+            <div class="col-12">
+              <label class="form-label mb-1">Notes</label>
+              <textarea id="customerNotes" class="form-control" rows="2" placeholder="VIP / route / special pricing / reminders"></textarea>
+            </div>
+            <div class="col-12 d-grid d-md-flex gap-2 justify-content-md-end">
+              <button class="btn btn-gradient" type="submit">Add Customer</button>
+            </div>
+          </form>
+
+          <div class="glass-card p-3 mb-3">
+            <div class="row g-3 align-items-end">
+              <div class="col-lg-4 col-md-6">
+                <label class="form-label">Search</label>
+                <input id="customerSearch" class="form-control" placeholder="Name, phone, city, business, notes" />
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <label class="form-label">City</label>
+                <select id="customerCityFilter" class="form-select">
+                  <option value="">All cities</option>
+                </select>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <label class="form-label">Sort</label>
+                <select id="customerSort" class="form-select">
+                  <option value="name_asc">Name (A–Z)</option>
+                  <option value="name_desc">Name (Z–A)</option>
+                  <option value="balance_desc">Outstanding (High → Low)</option>
+                  <option value="balance_asc">Outstanding (Low → High)</option>
+                  <option value="city_asc">City (A–Z)</option>
+                </select>
+              </div>
+              <div class="col-lg-2 col-md-12 d-grid">
+                <button id="exportCustomersCsv" type="button" class="btn btn-outline-info">Export Customers CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-3 table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>City</th>
+                  <th>Segment</th>
+                  <th>Terms</th>
+                  <th class="text-end">Outstanding</th>
+                  <th class="text-end">Credit Limit</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customerBody"></tbody>
+            </table>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Receivables hygiene (recommended)</h5>
+                <ul class="mb-0 ps-3">
+                  <li class="mb-2"><strong>One phone = one ledger:</strong> avoid duplicate buyer entries; use notes for branches.</li>
+                  <li class="mb-2"><strong>Credit guardrails:</strong> keep credit limit realistic; review high outstanding weekly.</li>
+                  <li class="mb-0"><strong>Proof discipline:</strong> for big wholesale buyers, record NTN/CNIC in notes until a dedicated field is added.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Dispatch + relationship tips</h5>
+                <ul class="mb-0 ps-3">
+                  <li class="mb-2"><strong>Route planning:</strong> group deliveries by city/area to reduce turnaround time.</li>
+                  <li class="mb-2"><strong>WhatsApp trail:</strong> use WhatsApp for confirmations, but keep financial terms consistent in your system.</li>
+                  <li class="mb-0"><strong>Returns:</strong> high return buyers should be flagged in notes for tighter dispatch checks.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vendors" class="app-page">
+          <div class="page-head">
+            <h2>Vendors</h2>
+            <p>Manage suppliers and payables ledger.</p>
+          </div>
+          <form id="vendorForm" class="glass-card p-3 mb-4 row g-3">
+            <div class="col-lg-4 col-md-6">
+              <input id="vendorName" class="form-control" placeholder="Vendor / Mill Name" required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="vendorBusiness" class="form-control" placeholder="Business title (optional)" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="vendorPhone" class="form-control" placeholder="Phone (03xx...)" required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="vendorCity" class="form-control" placeholder="City" required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input id="vendorNtn" class="form-control" placeholder="NTN / STRN (optional)" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Material (free text)</label>
+              <input id="vendorMaterial" class="form-control" placeholder="e.g. IRRI-6, 1121 Steam, Paddy..." required />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Category (auto)</label>
+              <input id="vendorCategory" class="form-control" value="Mapped on save" readonly />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Payment Terms</label>
+              <select id="vendorPaymentTerms" class="form-select">
+                <option value="Cash">Cash</option>
+                <option value="Credit 7">Credit 7 days</option>
+                <option value="Credit 15">Credit 15 days</option>
+                <option value="Credit 30">Credit 30 days</option>
+              </select>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Credit Limit (PKR)</label>
+              <input id="vendorCreditLimit" type="number" min="0" class="form-control" value="750000" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Payable (PKR) <span class="text-muted">(optional)</span></label>
+              <input id="vendorPayable" type="number" min="0" class="form-control" placeholder="Leave empty for demo payable" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Lead Time (days)</label>
+              <input id="vendorLeadTimeDays" type="number" min="1" class="form-control" value="3" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Minimum Order (bags)</label>
+              <input id="vendorMinOrderBags" type="number" min="1" class="form-control" value="50" />
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label class="form-label mb-1">Status</label>
+              <select id="vendorStatus" class="form-select">
+                <option value="Active">Active</option>
+                <option value="Hold">On Hold</option>
+                <option value="Blacklist">Blacklist</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label mb-1">Notes</label>
+              <textarea id="vendorNotes" class="form-control" rows="2" placeholder="QC notes, bank details, delivery schedule, special terms..."></textarea>
+            </div>
+            <div class="col-12 d-grid d-md-flex gap-2 justify-content-md-end">
+              <button class="btn btn-gradient" type="submit">Add Vendor</button>
+            </div>
+          </form>
+
+          <div class="glass-card p-3 mb-3">
+            <div class="row g-3 align-items-end">
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <label class="form-label">Search</label>
+                <input id="vendorSearch" class="form-control" placeholder="Name, phone, city, notes, material..." />
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6">
+                <label class="form-label">City</label>
+                <select id="vendorCityFilter" class="form-select">
+                  <option value="">All cities</option>
+                </select>
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6">
+                <label class="form-label">Category</label>
+                <select id="vendorMaterialFilter" class="form-select">
+                  <option value="">All</option>
+                  <option value="Basmati">Basmati</option>
+                  <option value="IRRI">IRRI</option>
+                  <option value="Sella">Sella</option>
+                </select>
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6">
+                <label class="form-label">Status</label>
+                <select id="vendorStatusFilter" class="form-select">
+                  <option value="">All</option>
+                  <option value="Active">Active</option>
+                  <option value="Hold">On Hold</option>
+                  <option value="Blacklist">Blacklist</option>
+                </select>
+              </div>
+              <div class="col-xl-2 col-lg-3 col-md-6">
+                <label class="form-label">Sort</label>
+                <select id="vendorSort" class="form-select">
+                  <option value="name_asc">Name (A–Z)</option>
+                  <option value="name_desc">Name (Z–A)</option>
+                  <option value="payable_desc">Payable (High → Low)</option>
+                  <option value="payable_asc">Payable (Low → High)</option>
+                  <option value="city_asc">City (A–Z)</option>
+                </select>
+              </div>
+              <div class="col-xl-1 col-lg-12 d-grid">
+                <button id="exportVendorsCsv" type="button" class="btn btn-outline-info">Export CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-3 table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Vendor</th>
+                  <th>Phone</th>
+                  <th>City</th>
+                  <th>Material</th>
+                  <th>Category</th>
+                  <th>Terms</th>
+                  <th class="text-end">Payable</th>
+                  <th class="text-end">Credit Limit</th>
+                  <th class="text-end">Lead</th>
+                  <th class="text-end">MOQ</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vendorBody"></tbody>
+            </table>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Procurement controls (recommended)</h5>
+                <ul class="mb-0 ps-3">
+                  <li class="mb-2"><strong>Lot traceability:</strong> keep variety + processing consistent in notes for dispute-free deliveries.</li>
+                  <li class="mb-2"><strong>QC at gate:</strong> record moisture/broken/polish observations before unloading.</li>
+                  <li class="mb-0"><strong>Payment discipline:</strong> align payment terms with credit limit; pause purchases on “Hold” vendors.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="glass-card p-3 h-100">
+                <h5 class="mb-3 dash-section-title">Supplier relationship hygiene</h5>
+                <ul class="mb-0 ps-3">
+                  <li class="mb-2"><strong>Lead time realism:</strong> update lead days seasonally (harvest vs off-season).</li>
+                  <li class="mb-2"><strong>MOQ clarity:</strong> enforce minimum bags to stabilize transport cost per trip.</li>
+                  <li class="mb-0"><strong>Blacklist policy:</strong> use blacklist only with documented reasons in notes.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reports" class="app-page">
+          <div class="page-head">
+            <h2>Reports</h2>
+            <p>Generate daily, weekly, and monthly exports.</p>
+          </div>
+          <div class="glass-card p-3 mb-3">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label">Report Type</label>
+                <select id="reportType" class="form-select">
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              <div class="col-md-8 d-flex gap-2">
+                <button id="generateReport" class="btn btn-gradient">Generate</button>
+                <button id="exportCSV" class="btn btn-outline-info">Export CSV</button>
+                <button id="exportPDF" class="btn btn-outline-light">Export PDF</button>
+              </div>
+            </div>
+          </div>
+          <form id="reportCreateForm" class="glass-card p-3 mb-3 row g-3">
+            <input type="hidden" id="reportId" />
+            <div class="col-md-4">
+              <input id="reportName" class="form-control" placeholder="Report Name" required />
+            </div>
+            <div class="col-md-3">
+              <select id="reportRange" class="form-select">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <input id="reportOwner" class="form-control" placeholder="Owner" required />
+            </div>
+            <div class="col-md-2 d-grid">
+              <button id="reportSubmitBtn" class="btn btn-gradient" type="submit">Create</button>
+            </div>
+          </form>
+          <div id="reportOutput" class="glass-card p-3"></div>
+          <div class="glass-card p-3 mt-3">
+            <h5 class="mb-3">Created Reports</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr><th>Name</th><th>Range</th><th>Owner</th><th>Created</th><th>Action</th></tr>
+                </thead>
+                <tbody id="reportListBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container-fluid">
+          <div class="footer-inner glass-card">
+            <div class="footer-col footer-col-left">
+              <div class="navbar-brand d-flex align-items-center gap-2 mb-2 p-0">
+                <span class="logo-3d small"><i class="fa-solid fa-wheat-awn"></i></span>
+                <span>Rice Wholesale Pro</span>
+              </div>
+              <p class="footer-note text-muted mb-0">
+                Smart wholesale dashboard for rice trading in Pakistan—track stock, sales, returns, and profitability with fast,
+                practical tools.
+              </p>
+            </div>
+
+            <div class="footer-col footer-col-mid">
+              <div class="footer-title">Quick Links</div>
+              <div class="footer-links">
+                <a class="footer-link nav-route" data-page="dashboard" href="#"><i class="fa-solid fa-chart-line"></i> <span class="footer-link-label">Main</span></a>
+                <a class="footer-link nav-route" data-page="product" href="#"><i class="fa-solid fa-box"></i> <span class="footer-link-label">Product</span></a>
+                <a class="footer-link nav-route" data-page="warehouse" href="#"><i class="fa-solid fa-warehouse"></i> <span class="footer-link-label">Warehouse</span></a>
+                <a class="footer-link nav-route" data-page="inventory" href="#"><i class="fa-solid fa-layer-group"></i> <span class="footer-link-label">Inventory</span></a>
+                <a class="footer-link nav-route" data-page="sales" href="#"><i class="fa-solid fa-receipt"></i> <span class="footer-link-label">Sales &amp; Returns</span></a>
+                <a class="footer-link nav-route" data-page="reports" href="#"><i class="fa-solid fa-file-lines"></i> <span class="footer-link-label">Reports</span></a>
+              </div>
+            </div>
+
+            <div class="footer-col footer-col-right">
+              <div class="footer-title">Contact</div>
+              <div class="footer-contact">
+                <a class="footer-contact-item" href="mailto:ricewholesalepro@gmail.com">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>ricewholesalepro@gmail.com</span>
+                </a>
+                <a class="footer-contact-item" href="tel:+923001234567">
+                  <i class="fa-solid fa-phone"></i>
+                  <span>+92 300 1234567</span>
+                </a>
+                <div class="footer-contact-item">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Lahore, Pakistan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="footer-bottom-left text-muted">
+              © <span class="footerYear"></span> Rice Wholesale Pro. All rights reserved.
+            </div>
+            <div class="footer-bottom-right">
+              <a class="footer-icon" href="#" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a class="footer-icon" href="#" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a class="footer-icon" href="#" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a class="footer-icon" href="#" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+        <div class="d-flex">
+          <div id="toastMessage" class="toast-body">Notification</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+      document.querySelectorAll(".footerYear").forEach((el) => (el.textContent = new Date().getFullYear()));
+    </script>
+  </body>
+</html>
